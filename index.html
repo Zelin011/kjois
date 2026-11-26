@@ -1,879 +1,900 @@
 <!DOCTYPE html>
+
 <html lang="en">
 
 <head>
-  <meta charset="UTF-8">
-  <meta http-equiv="X-UA-Compatible" content="IE=edge">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-  <!-- 
-    - primary meta tags
-  -->
-  <title>Kjois - Personal Blog Website</title>
-  <meta name="title" content="Kjois - Perosonal Blog Website">
-  <meta name="description" content="This is a blog html template made by codewithsadee">
+<meta charset="utf-8">
 
-  <!-- 
-    - favicon
-  -->
-  <link rel="shortcut icon" href="./assets/images/Kjois.png" type="image/svg+xml">
+<meta name="viewport" content="width=device-width, initial-scale=1">
 
-  <!-- 
-    - google font link
-  -->
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans:wght@300;400;500;600;700;800&display=swap"
-    rel="stylesheet">
+<title>Sajha Architects | Architecture, Interior Design, Planning and Construction in Nepal</title>
 
-  <!-- 
-    - custom css link
-  -->
-  <link rel="stylesheet" href="./assets/css/style.css">
+<meta name="description" content="Sajha Architects is an architecture and construction practice in Nepal offering architectural design, interior design, planning, 3D visualization and construction.">
 
-  <!-- 
-    - preload images
-  -->
-  <link rel="preload" as="image" href="./assets/images/hero-banner.png">
-  <link rel="preload" as="image" href="./assets/images/pattern-2.svg">
-  <link rel="preload" as="image" href="./assets/images/pattern-3.svg">
+<meta property="og:title" content="Sajha Architects">
+
+<meta property="og:description" content="Design. Plan. Build. Architecture and construction in Nepal.">
+
+<meta name="theme-color" content="#171717">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+
+:root{--black:#171717;--gold:#B99160;--ivory:#F7F5F0;--white:#fff;--grey:#777;--line:rgba(23,23,23,.14);
+
+--serif:"Cormorant Garamond",Georgia,"Times New Roman",serif;--sans:"Jost","Helvetica Neue",Arial,sans-serif;
+
+--pad:clamp(1.25rem,5vw,5rem);--ease:cubic-bezier(.2,.7,.2,1)}
+
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+
+body{font-family:var(--sans);font-weight:300;color:var(--black);background:var(--ivory);line-height:1.7;font-size:1.0625rem;overflow-x:hidden}
+
+img,svg{display:block;max-width:100%}
+
+a{color:inherit;text-decoration:none}
+
+ul{list-style:none}
+
+:focus-visible{outline:2px solid var(--gold);outline-offset:3px}
+
+.skip{position:absolute;left:-999px;top:0;background:var(--gold);color:var(--black);padding:.6rem 1rem;z-index:200}
+
+.skip:focus{left:0}
+
+h1,h2,h3{font-family:var(--serif);font-weight:400;line-height:1.08;letter-spacing:-.01em}
+
+h2{font-size:clamp(2.2rem,5vw,4.2rem)}
+
+h3{font-size:clamp(1.5rem,2.4vw,2rem)}
+
+section{padding:clamp(5rem,11vw,10rem) var(--pad)}
+
+.wrap{max-width:1360px;margin:0 auto}
+
+.rule{display:block;width:3.5rem;height:1px;background:var(--gold);margin:0 0 1.75rem}
+
+.muted{color:var(--grey)}
+
+.btn{display:inline-block;font:400 .78rem var(--sans);letter-spacing:.16em;text-transform:uppercase;padding:1.05rem 1.9rem;border:1px solid var(--gold);cursor:pointer;transition:background .35s,color .35s,border-color .35s;background:transparent;color:inherit}
+
+.btn.fill{background:var(--gold);color:var(--black)}
+
+.btn.fill:hover{background:var(--white)}
+
+.btn.ghost:hover{background:var(--gold);color:var(--black)}
+
+/* NAV */
+
+header{position:fixed;inset:0 0 auto;z-index:100;transition:background .4s,box-shadow .4s,padding .4s;padding:1.4rem var(--pad);color:var(--white)}
+
+header.solid{background:rgba(247,245,240,.96);backdrop-filter:blur(10px);color:var(--black);box-shadow:0 1px 0 var(--line);padding:.7rem var(--pad)}
+
+header.open{background:var(--black);color:var(--white)}
+
+.nav{display:flex;align-items:center;justify-content:space-between;max-width:1360px;margin:0 auto}
+
+.logo img{height:clamp(38px,5vw,54px);width:auto}
+
+.logo .dark{display:none}
+
+header.solid:not(.open) .logo .light{display:none}
+
+header.solid:not(.open) .logo .dark{display:block}
+
+.links{display:flex;gap:2.4rem}
+
+.links a{font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;position:relative;padding:.4rem 0}
+
+.links a::after{content:"";position:absolute;left:0;bottom:0;height:1px;width:100%;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .4s var(--ease)}
+
+.links a:hover::after,.links a.active::after{transform:scaleX(1)}
+
+.burger{display:none;background:none;border:0;width:44px;height:44px;color:inherit;cursor:pointer}
+
+.burger span{display:block;width:26px;height:1px;background:currentColor;margin:7px auto;transition:transform .35s,opacity .35s}
+
+.burger[aria-expanded=true] span:nth-child(1){transform:translateY(4px) rotate(45deg)}
+
+.burger[aria-expanded=true] span:nth-child(2){opacity:0}
+
+.burger[aria-expanded=true] span:nth-child(3){transform:translateY(-12px) rotate(-45deg)}
+
+@media(max-width:900px){
+
+.burger{display:block}
+
+.links{position:fixed;inset:0;background:var(--black);color:var(--white);flex-direction:column;justify-content:center;align-items:center;gap:1.6rem;opacity:0;visibility:hidden;transition:opacity .4s,visibility .4s;z-index:-1}
+
+.links a{font:300 2.2rem var(--serif);letter-spacing:0;text-transform:none}
+
+header.open .links{opacity:1;visibility:visible}
+
+}
+
+/* HERO */
+
+.hero{position:relative;min-height:100svh;display:flex;align-items:flex-end;color:var(--white);padding:0 var(--pad) clamp(4rem,9vw,7rem);overflow:hidden;background:var(--black)}
+
+.hero-bg{position:absolute;inset:-6% 0;z-index:0}
+
+.hero-bg img{width:100%;height:100%;object-fit:cover}
+
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(23,23,23,.55) 0,rgba(23,23,23,.1) 35%,rgba(23,23,23,.78) 100%);z-index:1}
+
+.hero .wrap{position:relative;z-index:2;width:100%}
+
+.hero h1{font-size:clamp(3rem,10vw,9rem);font-weight:300;letter-spacing:.02em;line-height:.95}
+
+.hero .lead{font-family:var(--serif);font-size:clamp(1.4rem,3vw,2.4rem);margin:1.6rem 0 .8rem;max-width:20ch;line-height:1.2}
+
+.hero p.sub{max-width:44ch;opacity:.85}
+
+.hero .actions{display:flex;gap:1rem;flex-wrap:wrap;margin-top:2.4rem}
+
+.hero .btn.ghost{border-color:rgba(255,255,255,.6)}
+
+.scroll{position:absolute;right:var(--pad);bottom:clamp(4rem,9vw,7rem);z-index:2;writing-mode:vertical-rl;font-size:.7rem;letter-spacing:.3em;text-transform:uppercase;display:flex;align-items:center;gap:1rem}
+
+.scroll i{width:1px;height:70px;background:rgba(255,255,255,.35);position:relative;overflow:hidden}
+
+.scroll i::after{content:"";position:absolute;inset:0;background:var(--gold);animation:drop 2.2s var(--ease) infinite}
+
+@keyframes drop{0%{transform:translateY(-100%)}60%,100%{transform:translateY(100%)}}
+
+.hero .in{opacity:0;transform:translateY(24px);animation:rise 1.2s var(--ease) forwards}
+
+.hero .in:nth-child(1){animation-delay:.2s}.hero .in:nth-child(2){animation-delay:.45s}.hero .in:nth-child(3){animation-delay:.65s}.hero .in:nth-child(4){animation-delay:.85s}
+
+@keyframes rise{to{opacity:1;transform:none}}
+
+@media(max-width:700px){.scroll{display:none}}
+
+/* ABOUT */
+
+.about .wrap{display:grid;grid-template-columns:repeat(12,1fr);gap:2rem}
+
+.about .text{grid-column:1/6;align-self:center}
+
+.about .text h2{margin-bottom:1.8rem}
+
+.about .text p+p{margin-top:1.1rem}
+
+.about .imgs{grid-column:7/13;display:grid;grid-template-columns:1fr 1fr;gap:1.2rem}
+
+.about .imgs figure:first-child{grid-column:1/3;aspect-ratio:16/10}
+
+.about .imgs figure:last-child{aspect-ratio:3/4;margin-top:-4rem;grid-column:2}
+
+.about .imgs figure:nth-child(2){aspect-ratio:3/4;grid-column:1;margin-top:2.5rem}
+
+.pts{display:grid;grid-template-columns:1fr 1fr;gap:1.4rem 2rem;margin-top:2.2rem;padding-top:2rem;border-top:1px solid var(--line)}
+
+.pts h3{font-size:1.35rem;margin-bottom:.2rem}
+
+.pts p{font-size:.95rem;color:var(--grey);margin:0!important}
+
+@media(max-width:900px){.about .text,.about .imgs{grid-column:1/13}.about .imgs{margin-top:2rem}}
+
+figure{overflow:hidden;background:#ddd}
+
+figure img{width:100%;height:100%;object-fit:cover}
+
+/* reveal */
+
+.rv{opacity:0;transform:translateY(22px);transition:opacity 1s var(--ease),transform 1s var(--ease)}
+
+.rv.on{opacity:1;transform:none}
+
+figure.rv{clip-path:inset(0 0 100% 0);transform:none;transition:clip-path 1.2s var(--ease),opacity .6s;opacity:1}
+
+figure.rv.on{clip-path:inset(0)}
+
+/* SERVICES */
+.services{background:var(--white)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.6rem;margin-top:3.5rem}
+.svc{border:0;padding:0;display:flex;flex-direction:column;min-width:0;background:var(--ivory);transition:transform .45s var(--ease),box-shadow .45s var(--ease)}
+.svc:hover,.svc:focus-within{padding:0;transform:translateY(-6px);box-shadow:0 18px 45px rgba(23,23,23,.10)}
+.svc-photo{aspect-ratio:5/3;overflow:hidden;background:#ddd}
+.svc-photo img{width:100%;height:100%;object-fit:cover;transition:transform .9s var(--ease)}
+.svc:hover .svc-photo img{transform:scale(1.045)}
+.svc-body{padding:1.5rem 1.5rem 1.8rem}
+.svc .n{font-family:var(--serif);color:var(--gold);font-size:1.1rem;display:block;margin-bottom:.45rem}
+.svc h3{font-size:1.55rem}
+.svc ul{display:grid;grid-template-columns:1fr 1fr;gap:.35rem 1rem;margin-top:.85rem;font-size:.9rem;color:var(--grey)}
+.svc li::before{content:"";display:inline-block;width:.65rem;height:1px;background:var(--gold);margin-right:.45rem;vertical-align:middle}
+@media(max-width:1000px){.svc-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.svc-grid{grid-template-columns:1fr}.svc ul{grid-template-columns:1fr 1fr}}
+
+/* TEAM */
+.team{background:var(--ivory)}
+.team-intro{max-width:58ch;color:var(--grey);margin-top:1rem}
+.team-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1.4rem;margin-top:3.5rem}
+.member{min-width:0}
+.member-photo{aspect-ratio:4/5;overflow:hidden;background:#ddd}
+.member-photo img{width:100%;height:100%;object-fit:cover;filter:saturate(.82);transition:transform .8s var(--ease)}
+.member:hover .member-photo img{transform:scale(1.04)}
+.member-info{padding:1.1rem 0;border-bottom:1px solid var(--line)}
+.member-info h3{font-size:1.55rem}
+.member-role{font-size:.76rem;letter-spacing:.13em;text-transform:uppercase;color:var(--gold);margin-top:.25rem}
+.member-bio{font-size:.92rem;color:var(--grey);margin-top:.55rem}
+@media(max-width:900px){.team-grid{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:520px){.team-grid{grid-template-columns:1fr 1fr;gap:1rem}.member-info h3{font-size:1.3rem}}
+
+/* PROJECTS */
+
+.proj-head{display:flex;justify-content:space-between;align-items:end;gap:2rem;flex-wrap:wrap;margin-bottom:3rem}
+
+.filters{display:flex;flex-wrap:wrap;gap:.4rem 1.6rem}
+
+.filters button{background:none;border:0;font:400 .78rem var(--sans);letter-spacing:.14em;text-transform:uppercase;color:var(--grey);cursor:pointer;padding:.6rem 0;border-bottom:1px solid transparent;transition:color .3s,border-color .3s}
+
+.filters button:hover,.filters button[aria-pressed=true]{color:var(--black);border-color:var(--gold)}
+
+.grid{display:grid;grid-template-columns:repeat(12,1fr);gap:clamp(1.2rem,2.5vw,2.4rem)}
+
+.card{grid-column:span 6;cursor:pointer;text-align:left;background:none;border:0;font:inherit;color:inherit;display:block}
+
+.card:nth-child(3n+1){grid-column:span 6}
+
+.card:nth-child(3n+2){grid-column:span 6;margin-top:5rem}
+
+.card:nth-child(3n){grid-column:span 12}
+
+.card:nth-child(3n) .ph{aspect-ratio:21/9}
+
+.card .ph{aspect-ratio:4/3;position:relative;overflow:hidden;background:#ddd}
+
+.card .ph img{width:100%;height:100%;object-fit:cover;transition:transform 1.2s var(--ease)}
+
+.card:hover .ph img,.card:focus-visible .ph img{transform:scale(1.05)}
+
+.card .ph .view{position:absolute;left:1.2rem;bottom:1.2rem;background:var(--ivory);padding:.7rem 1.2rem;font-size:.72rem;letter-spacing:.16em;text-transform:uppercase;transform:translateY(120%);transition:transform .5s var(--ease)}
+
+.card:hover .view,.card:focus-visible .view{transform:none}
+
+.card .meta{display:flex;justify-content:space-between;gap:1rem;padding-top:1rem}
+
+.card h3{font-size:1.7rem}
+
+.card .sm{font-size:.88rem;color:var(--grey)}
+
+.card.hide{display:none}
+
+.note{margin-top:2.5rem;font-size:.88rem;color:var(--grey);border-left:1px solid var(--gold);padding-left:1rem;max-width:70ch}
+
+@media(max-width:800px){.card,.card:nth-child(n){grid-column:1/13;margin-top:0}.card:nth-child(3n) .ph{aspect-ratio:4/3}}
+
+dialog{border:0;background:var(--ivory);color:var(--black);width:min(1200px,94vw);max-height:92vh;overflow:auto;margin:auto;padding:0}
+
+dialog::backdrop{background:rgba(23,23,23,.82)}
+
+.dlg{padding:clamp(1.2rem,3vw,3rem)}
+
+.dlg .gal{display:grid;grid-template-columns:2fr 1fr;gap:1rem;margin:1.6rem 0}
+
+.dlg .gal img{width:100%;height:100%;object-fit:cover;aspect-ratio:4/3}
+
+.dlg .gal img:first-child{grid-row:span 2;aspect-ratio:auto}
+
+.dlg dl{display:grid;grid-template-columns:repeat(auto-fit,minmax(130px,1fr));gap:1rem;border-top:1px solid var(--line);padding-top:1.2rem;margin-bottom:1rem}
+
+.dlg dt{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+.dlg .x{position:absolute;right:.6rem;top:.4rem;background:none;border:0;font-size:2rem;cursor:pointer;width:44px;height:44px;color:inherit}
+
+@media(max-width:700px){.dlg .gal{grid-template-columns:1fr}.dlg .gal img:first-child{grid-row:auto}}
+
+/* PHILOSOPHY */
+
+.phil{background:var(--black);color:var(--white)}
+
+.phil h2{max-width:16ch;margin-bottom:4rem}
+
+.phil-grid{display:grid;grid-template-columns:repeat(3,1fr);border-top:1px solid rgba(255,255,255,.18)}
+
+.phil-grid div{padding:2.2rem 2rem 2.6rem 0;border-bottom:1px solid rgba(255,255,255,.18)}
+
+.phil-grid div:not(:nth-child(3n+1)){padding-left:2rem;border-left:1px solid rgba(255,255,255,.18)}
+
+.phil-grid h3{color:var(--gold);margin-bottom:.6rem}
+
+.phil-grid p{color:rgba(255,255,255,.7);font-size:.98rem;max-width:34ch}
+
+@media(max-width:800px){.phil-grid{grid-template-columns:1fr}.phil-grid div,.phil-grid div:not(:nth-child(3n+1)){padding:1.8rem 0;border-left:0}}
+
+/* PROCESS */
+
+.steps{display:grid;grid-template-columns:repeat(6,1fr);margin-top:4rem;position:relative}
+
+.steps::before{content:"";position:absolute;left:0;right:0;top:.95rem;height:1px;background:var(--line)}
+
+.step{padding-right:1.4rem;position:relative}
+
+.step b{display:grid;place-items:center;width:2rem;height:2rem;border-radius:50%;background:var(--ivory);border:1px solid var(--gold);font:400 .8rem var(--sans);margin-bottom:1.4rem;position:relative;transition:background .4s}
+
+.step:hover b{background:var(--gold)}
+
+.step h3{font-size:1.5rem;margin-bottom:.5rem}
+
+.step p{font-size:.92rem;color:var(--grey)}
+
+@media(max-width:1000px){.steps{grid-template-columns:1fr 1fr;row-gap:2.5rem}.steps::before{display:none}}
+
+@media(max-width:560px){.steps{grid-template-columns:1fr}}
+
+/* WHY */
+
+.why{background:var(--white)}
+
+.why .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,7vw,7rem)}
+
+.why li{padding:1.15rem 0;border-bottom:1px solid var(--line);display:flex;gap:1.2rem;align-items:baseline;font-family:var(--serif);font-size:1.5rem;line-height:1.2}
+
+.why li::before{content:"";flex:none;width:.5rem;height:.5rem;background:var(--gold);transform:translateY(-.15rem) rotate(45deg)}
+
+.why li:first-child{border-top:1px solid var(--line)}
+
+@media(max-width:900px){.why .wrap{grid-template-columns:1fr}}
+
+/* CONTACT */
+
+.contact .wrap{display:grid;grid-template-columns:5fr 6fr;gap:clamp(2rem,7vw,7rem)}
+
+.info li{padding:.9rem 0;border-bottom:1px solid var(--line)}
+
+.info span{display:block;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--grey)}
+
+.info a:hover{color:var(--gold)}
+
+.map{margin-top:2rem;aspect-ratio:16/10;background:#e6e2d9;display:grid;place-items:center;text-align:center;font-size:.9rem;color:var(--grey);padding:1rem}
+
+.map iframe{width:100%;height:100%;border:0}
+
+form{display:grid;grid-template-columns:1fr 1fr;gap:1.6rem 1.6rem}
+
+.f{display:flex;flex-direction:column;gap:.3rem}
+
+.f.full{grid-column:1/3}
+
+label{font-size:.75rem;letter-spacing:.12em;text-transform:uppercase;color:var(--grey)}
+
+input,select,textarea{font:300 1.05rem var(--sans);color:var(--black);background:transparent;border:0;border-bottom:1px solid #aaa;padding:.6rem 0;border-radius:0;width:100%;transition:border-color .3s}
+
+input:focus,select:focus,textarea:focus{outline:0;border-color:var(--gold)}
+
+textarea{resize:vertical;min-height:110px}
+
+#msg{grid-column:1/3;font-size:.95rem;min-height:1.4em}
+
+@media(max-width:900px){.contact .wrap{grid-template-columns:1fr}}
+
+@media(max-width:560px){form{grid-template-columns:1fr}.f.full,#msg{grid-column:1}}
+
+/* FOOTER */
+
+footer{background:var(--black);color:rgba(255,255,255,.75);padding:5rem var(--pad) 2rem;font-size:.95rem}
+
+.fgrid{display:grid;grid-template-columns:2fr 1fr 1fr 1.4fr;gap:3rem;padding-bottom:3rem;border-bottom:1px solid rgba(255,255,255,.15)}
+
+footer img{height:56px;width:auto;margin-bottom:1.2rem}
+
+footer h4{font:400 .75rem var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--gold);margin-bottom:1rem}
+
+footer li{margin-bottom:.4rem}
+
+footer a:hover{color:var(--gold)}
+
+.fbot{display:flex;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding-top:1.6rem;font-size:.85rem}
+
+.fbot strong{font:400 .8rem var(--sans);letter-spacing:.3em;color:var(--white)}
+
+@media(max-width:800px){.fgrid{grid-template-columns:1fr 1fr}.fgrid>div:first-child{grid-column:1/3}}
+
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation:none!important;transition:none!important}.rv,.hero .in{opacity:1;transform:none}figure.rv{clip-path:none}}
+
+</style>
 
 </head>
 
-<body id="top">
+<body>
 
-  <!-- 
-    - #HEADER
-  -->
+<a class="skip" href="#main">Skip to content</a>
 
-  <header class="header" data-header>
-    <div class="container">
 
-      <a href="#" class="logo">
-        <img src="./assets/images/Kjois.png" width="80" height="37" alt="Wren logo">
-      </a>
 
-      <nav class="navbar" data-navbar>
+<header id="hdr">
 
-        <div class="navbar-top">
-          <a href="#" class="logo">
-            <img src="./assets/images/Kjois.png" width="119" height="37" alt="Wren logo">
-          </a>
+ <div class="nav">
 
-          <button class="nav-close-btn" aria-label="close menu" data-nav-toggler>
-            <ion-icon name="close-outline" aria-hidden="true"></ion-icon>
-          </button>
-        </div>
+  <a class="logo" href="#home" aria-label="Sajha Architects, home">
 
-        <ul class="navbar-list">
+   <!-- LOGO: place your original file next to this index.html. Optional light version for the dark hero. -->
 
-          <li>
-            <a href="#home" class="navbar-link hover-1" data-nav-toggler>Home</a>
-          </li>
+   <img class="light" data-logo="light" alt="Sajha Architects">
 
-          <li>
-            <a href="#featured" class="navbar-link hover-1" data-nav-toggler>Design</a>
-          </li>
+   <img class="dark" data-logo="dark" alt="">
 
-          <li>
-            <a href="#tags" class="navbar-link hover-1" data-nav-toggler>Tools</a>
-          </li>
-
-          <li>
-            <a href="#contact" class="navbar-link hover-1" data-nav-toggler>Contact</a>
-          </li>
-
-        </ul>
-
-      </nav>
-
-      <a href="#contact" class="btn btn-primary">Your Message</a>
-
-      <button class="nav-open-btn" aria-label="open menu" data-nav-toggler>
-        <ion-icon name="menu-outline" aria-hidden="true"></ion-icon>
-      </button>
-
-    </div>
-  </header>
-
-
-
-
-
-  <main>
-    <article>
-
-      <!-- 
-        - #HERO
-      -->
-
-      <section class="hero" id="home" aria-label="home">
-        <div class="container">
-
-          <div class="hero-content">
-
-            <p class="hero-subtitle">Hello Everyone!</p>
-
-            <h1 class="headline headline-1 section-title">
-              I’m <span class="span">Manish Jois</span>
-            </h1>
-
-            <p class="hero-text">
-              Hi there! I'm a passionate architect with a strong interest in creative design and sustainable solutions.
-              I love exploring innovative ideas and finding ways to make buildings and spaces more functional, beautiful, and eco-friendly.
-            </p>
-
-
-          </div>
-
-          <div class="hero-banner">
-
-            <img src="./assets/images/64bc8b150efdb0d632fd307a.png" width="327" height="490" alt=""
-              class="w-100">
-
-            <img src="./assets/images/pattern-2.svg" width="27" height="26" alt="shape" class="shape shape-1">
-
-            <img src="./assets/images/pattern-3.svg" width="27" height="26" alt="shape" class="shape shape-2">
-
-          </div>
-
-          <img src="./assets/images/shadow-1.svg" width="500" height="800" alt="" class="hero-bg hero-bg-1">
-
-          <img src="./assets/images/shadow-2.svg" width="500" height="500" alt="" class="hero-bg hero-bg-2">
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #TOPICS
-      -->
-
-      <section class="topics" id="topics" aria-labelledby="topic-label">
-        <div class="container">
-
-          <div class="card topic-card">
-
-            <div class="card-content">
-
-              <h2 class="headline headline-2 section-title card-title" id="topic-label">
-                Interest
-              </h2>
-
-              <p class="card-text">
-                I enjoy drawing, design, listening to music, and traveling to explore new places and ideas.
-              </p>
-
-              <div class="btn-group">
-                <button class="btn-icon" aria-label="previous" data-slider-prev>
-                  <ion-icon name="arrow-back" aria-hidden="true"></ion-icon>
-                </button>
-
-                <button class="btn-icon" aria-label="next" data-slider-next>
-                  <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-                </button>
-              </div>
-
-            </div>
-
-            <div class="slider" data-slider>
-              <ul class="slider-list" data-slider-container>
-
-                <li class="slider-item">
-                  <a class="slider-card">
-
-                    <figure class="slider-banner img-holder" style="--width: 507; --height: 618;">
-                      <img src="./assets/images/music-1813100_1280.png" width="507" height="618" loading="lazy" alt="Pokhara"
-                        class="img-cover">
-                    </figure>
-
-                    <div class="slider-content">
-                      <span class="slider-title">Music</span>
-
-                    </div>
-
-                  </a>
-                </li>
-
-                <li class="slider-item">
-                  <a class="slider-card">
-
-                    <figure class="slider-banner img-holder" style="--width: 507; --height: 618;">
-                      <img src="./assets/B9K2L7M4/images/Sketch baby.jpg" width="507" height="618" loading="lazy"
-                        alt="Chandragiri" class="img-cover">
-                    </figure>
-
-                    <div class="slider-content">
-                      <span class="slider-title">Drawing</span>
-                    </div>
-
-                  </a>
-                </li>
-
-                <li class="slider-item">
-                  <a href="./assets/blog.html" class="slider-card">
-
-                    <figure class="slider-banner img-holder" style="--width: 507; --height: 618;">
-                      <img src="./assets/images/VDA35BDF/4.jpg" width="507" height="618" loading="lazy" alt="Boudha"
-                        class="img-cover">
-                    </figure>
-
-                    <div class="slider-content">
-                      <span class="slider-title">PhotoGraphy</span>
-                    </div>
-
-                  </a>
-                </li>
-
-                
-              </ul>
-            </div>
-
-          </div>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #FEATURED POST
-      -->
-
-      <section class="section feature" aria-label="feature" id="featured">
-        <div class="container">
-
-          <h2 class="headline headline-2 section-title">
-            <span class="span">Architecture Design</span>
-          </h2>
-
-          <p class="section-text">
-            My projects
-          </p>
-
-          <ul class="feature-list">
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/images/featured-1.jpeg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Architecture</a>
-
-                      <a class="span hover-2">#Interior</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="./assets/B9K2L7M4/Interior Design.html" class="card-title hover-2">
-                      MAGNATE café and restaurant
-                    </a>
-                  </h3>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/office interior.jpg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Interior</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Office Interior
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Resident Pokhara.jpg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Residence</a> 
-                    </div>
-
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Residence
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-
-              <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Resident-1.jpg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Residence</a> 
-                    </div>
-
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Residence
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-            
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Era Hotel and Resort.jpg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Resort</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="./assets/B9K2L7M4/Era Hotel and Resort.html" class="card-title hover-2">
-                      Era Hotel and Resort
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Labh Niketan Janakpur.jpg" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Hotel</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Janakpur Labh Niketan Hotel
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Living Room.png" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Interior</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Living Room Interior
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/Conference Hall.png" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Interior</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Conference Hall
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/images/featured-2.png" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Housing</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="#" class="card-title hover-2">
-                      Harmony Haven Housing
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/images/featured-3.png" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Landscape</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="./assets/B9K2L7M4/Landscape.html" class="card-title hover-2">
-                      Landscape
-                    </a>
-                  </h3>
-
-                </div>
-
-              </div>
-            </li>
-
-
-            <li>
-              <div class="card feature-card">
-
-                <figure class="card-banner img-holder" style="--width: 1602; --height: 903;">
-                  <img src="./assets/B9K2L7M4/images/nei.png" width="1602" height="903" loading="lazy"
-                    alt="Self-observation is the first step of inner unfolding" class="img-cover">
-                </figure>
-
-                <div class="card-content">
-
-                  <div class="card-wrapper">
-                    <div class="card-tag">
-                      <a class="span hover-2">#Design</a>
-
-                      <a class="span hover-2">#Planning</a>
-                    </div>
-                  </div>
-
-                  <h3 class="headline headline-3">
-                    <a href="./assets/B9K2L7M4/Neighbourhood.html" class="card-title hover-2">
-                      Neighborhood Planning
-                    </a>
-                  </h3>
-
-              </div>
-            </li>
-
-          </ul>
-
-        </div>
-
-        <img src="./assets/images/shadow-3.svg" width="500" height="1500" loading="lazy" alt="" class="feature-bg">
-
-      </section>
-
-
-
-
-
-      <!-- 
-        - #POPULAR TAGS
-      -->
-
-      <section class="tags" aria-labelledby="tag-label" id="tags" aria-label="tags">
-        <div class="container">
-
-          <h2 class="headline headline-2 section-title" id="tag-label">
-            <span class="span">My favourite tools</span>
-          </h2>
-
-          <ul class="grid-list">
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag1.png" width="32" height="32" loading="lazy" alt="Travel">
-
-                <p class="btn-text">Autocad</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag2.png" width="32" height="32" loading="lazy" alt="Culture">
-
-                <p class="btn-text">SketchUp</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag3.png" width="32" height="32" loading="lazy" alt="Lifestyle">
-
-                <p class="btn-text">Revit</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag4.png" width="32" height="32" loading="lazy" alt="Fashion">
-
-                <p class="btn-text">Blender</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag5.png" width="32" height="32" loading="lazy" alt="Food">
-
-                <p class="btn-text">Lumion</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag6.png" width="32" height="32" loading="lazy" alt="Space">
-
-                <p class="btn-text">D5 render</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag7.png" width="32" height="32" loading="lazy" alt="Animal">
-
-                <p class="btn-text">Enscape</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag8.png" width="32" height="32" loading="lazy" alt="Minimal">
-
-                <p class="btn-text">Photoshop</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag9.png" width="32" height="32" loading="lazy" alt="Interior">
-
-                <p class="btn-text">Illustrator</p>
-              </button>
-            </li>
-
-            <li>
-              <button class="card tag-btn">
-                <img src="./assets/images/tag10.png" width="32" height="32" loading="lazy" alt="Plant">
-
-                <p class="btn-text">Indesign</p>
-              </button>
-            </li>
-
-
-          </ul>
-
-        </div>
-      </section>
-
-
-
-
-
-      <!-- 
-        - #RECENT POST
-      -->
-
-      <section class="section recent-post" id="recent" aria-labelledby="recent-label">
-
-      </section>
-
-    </article>
-  </main>
-
-
-
-
-
-  <!-- 
-    - #FOOTER
-  -->
-
-  <footer>
-    <div class="container" id="contact" aria-label="Contact">
-
-      <div class="card footer">
-
-        <div class="section footer-top">
-
-          <div class="footer-brand">
-
-            <a href="#" class="logo">
-              <img src="./assets/images/Kjois.png" width="119" height="37" loading="lazy" alt="Wren logo">
-            </a>
-
-            <p class="footer-text">
-              Its primary aim is to provide innovative solutions to 
-              jobs related to Architectural, Interior, Planning and its affiliated fields. 
-            </p>
-
-            <p class="footer-list-title">Address</p>
-
-            <address class="footer-text address">
-              Kathmandu, <br>
-              Nepal
-            </address>
-
-          </div>
-
-          <div class="footer-list">
-
-            <p class="footer-list-title">Services</p>
-
-            <ul>
-
-              <li>
-                <a class="footer-link hover-2">Architecture Design</a>
-              </li>
-
-              <li>
-                <a class="footer-link hover-2">Landscape Design</a>
-              </li>
-
-              <li>
-                <a class="footer-link hover-2">Interior Design</a>
-              </li>
-
-              <li>
-                <a class="footer-link hover-2">Construction</a>
-              </li>
-
-              <li>
-                <a class="footer-link hover-2">Cost Estimation</a>
-              </li>
-
-              <li>
-                <a class="footer-link hover-2">3D Render</a>
-              </li>
-
-            </ul>
-
-          </div>
-
-          <div class="footer-list">
-
-            <p class="footer-list-title">Contact</p>
-
-            <form action="https://api.web3forms.com/submit" method="POST">
-
-              <!-- Replace with your Access Key -->
-              <input type="hidden" name="access_key" value="c90ed1bd-41f3-4b05-9af5-e794ecead25f">
-
-              
-            <div class="input-wrapper">
-              <input type="text" name="name" placeholder="Your name" required class="input-field" autocomplete="off">
-
-              <ion-icon name="person-outline" aria-hidden="true"></ion-icon>
-            </div>
-
-            <div class="input-wrapper">
-              <input type="email" name="email_address" placeholder="Emaill address" required class="input-field"
-                autocomplete="off">
-
-              <ion-icon name="mail-outline" aria-hidden="true"></ion-icon>
-            </div>
-            <div class="input-wrapper">
-              <input type="text" name="messages" placeholder="Message" required class="input-field"
-                autocomplete="off">
-
-              <ion-icon name="logo-ionic" aria-hidden="true"></ion-icon>
-            </div>
-
-            <button type="submit" class="btn btn-primary">
-              <span class="span">Send</span>
-
-              <ion-icon name="arrow-forward" aria-hidden="true"></ion-icon>
-            </button>
-
-            </form>
-          </div>
-
-        </div>
-
-        <div class="footer-bottom">
-
-          <ul class="social-list">
-
-            <li>
-              <a href="https://wa.me/9861300778" class="social-link">
-                <ion-icon name="logo-whatsapp"></ion-icon>
-
-                <span class="span">WhatsApp</span>
-              </a>
-            </li>
-
-
-            <li>
-              <a href="https://www.instagram.com/archi_zelin/" class="social-link">
-                <ion-icon name="logo-instagram"></ion-icon>
-
-                <span class="span">Instagram</span>
-              </a>
-            </li>
-
-          </ul>
-
-              <!-- Footer -->
-      <div class="container mx-auto px-4 text-center text-gray-600">
-          <p>&copy; 2025 Architecture Portfolio. All rights reserved.</p>
-      </div>
-
-        </div>
-
-      </div>
-
-    </div>
-  </footer>
-
-
-
-
-
-  <!-- 
-    - #BACK TO TOP
-  -->
-
-  <a href="#top" class="back-top-btn" aria-label="back to top" data-back-top-btn>
-    <ion-icon name="arrow-up-outline" aria-hidden="true"></ion-icon>
   </a>
 
+  <button class="burger" aria-label="Menu" aria-expanded="false" aria-controls="links"><span></span><span></span><span></span></button>
+
+  <nav id="links" class="links" aria-label="Main">
+
+   <a href="#home">Home</a><a href="#about">About</a><a href="#services">Services</a><a href="#projects">Projects</a><a href="#process">Process</a><a href="#team">Team</a><a href="#contact">Contact</a>
+
+  </nav>
+
+ </div>
+
+</header>
+
+
+
+<main id="main">
+
+<section class="hero" id="home" style="padding-top:0">
+
+ <div class="hero-bg" id="heroBg"><img data-art="hero" alt="Placeholder architectural image of a contemporary residence"></div>
+
+ <div class="wrap">
+
+  <h1 class="in">SAJHA ARCHITECTS</h1>
+
+  <p class="lead in">Architecture that shapes the way we live.</p>
+
+  <p class="sub in">Thoughtfully designed spaces. Carefully planned structures. Quality construction.</p>
+
+  <div class="actions in"><a class="btn fill" href="#projects">Explore projects</a><a class="btn ghost" href="#contact">Discuss your project</a></div>
+
+ </div>
+
+ <div class="scroll" aria-hidden="true">Scroll<i></i></div>
+
+</section>
+
+
+
+<section class="about" id="about">
+
+ <div class="wrap">
+
+  <div class="text">
+
+   <span class="rule"></span>
+
+   <h2 class="rv">Designing spaces. Building possibilities.</h2>
+
+   <p class="rv" data-edit="about">Sajha Architects is an architecture and construction practice in Nepal. We bring design, planning and building together, so the idea on the drawing is the building you walk into.</p>
+
+   <p class="rv">Our work starts with how people live and work in a space, then gives that a clear form, honest materials and careful detail.</p>
+
+   <div class="pts rv">
+
+    <div><h3>Philosophy</h3><p>Architecture should serve daily life first and look good second.</p></div>
+
+    <div><h3>Approach</h3><p>Function, light, site and material guide each decision.</p></div>
+
+    <div><h3>Quality</h3><p>We draw, supervise and build with the same standard.</p></div>
+
+    <div><h3>Client focus</h3><p>You are part of the process from first sketch to handover.</p></div>
+
+   </div>
+
+  </div>
+
+  <div class="imgs">
+
+   <figure class="rv"><img data-art="a1" loading="lazy" alt="Placeholder: building facade"></figure>
+
+   <figure class="rv"><img data-art="a2" loading="lazy" alt="Placeholder: interior"></figure>
+
+   <figure class="rv"><img data-art="a3" loading="lazy" alt="Placeholder: courtyard"></figure>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+
+<section class="services" id="services">
+
+ <div class="wrap">
+
+  <span class="rule"></span>
+
+  <h2 class="rv">What we do</h2>
+
+  <div class="svc-grid" id="svcList"></div>
+
+ </div>
+
+</section>
 
 
 
 
-  <!-- 
-    - custom js link
-  -->
-  <script src="./assets/js/script.js"></script>
 
-  <!-- 
-    - ionicon link
-  -->
-  <script type="module" src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.esm.js"></script>
-  <script nomodule src="https://unpkg.com/ionicons@5.5.2/dist/ionicons/ionicons.js"></script>
+
+<section class="projects" id="projects">
+
+ <div class="wrap">
+
+  <div class="proj-head">
+
+   <div><span class="rule"></span><h2>Featured projects</h2></div>
+
+   <div class="filters" id="filters" role="group" aria-label="Filter projects"></div>
+
+  </div>
+
+  <div class="grid" id="grid"></div>
+
+  <p class="note">Placeholder content: these images and details are not completed Sajha Architects projects. Replace them in the <code>PROJECTS</code> array in the script at the bottom of this file.</p>
+
+ </div>
+
+</section>
+
+
+
+<section class="phil" id="philosophy">
+
+ <div class="wrap">
+
+  <span class="rule"></span>
+
+  <h2 class="rv">Good architecture is more than just building.</h2>
+
+  <div class="phil-grid rv">
+
+   <div><h3>Functionality</h3><p>Spaces that work for the way people actually use them.</p></div>
+
+   <div><h3>Aesthetics</h3><p>Calm proportions, clear form and a considered finish.</p></div>
+
+   <div><h3>Sustainability</h3><p>Passive light and ventilation, durable and local materials where possible.</p></div>
+
+   <div><h3>Context</h3><p>Buildings that respond to site, climate, neighbours and culture.</p></div>
+
+   <div><h3>Materiality</h3><p>Stone, wood, concrete and glass used honestly and well.</p></div>
+
+   <div><h3>Attention to detail</h3><p>Junctions, edges and thresholds resolved before we build.</p></div>
+
+  </div>
+
+ </div>
+
+</section>
+
+
+
+<section class="process" id="process">
+
+ <div class="wrap">
+
+  <span class="rule"></span>
+
+  <h2 class="rv">Our process</h2>
+
+  <ol class="steps rv" id="steps" style="list-style:none"></ol>
+
+ </div>
+
+</section>
+
+
+
+<section class="why" id="why">
+
+ <div class="wrap">
+
+  <div><span class="rule"></span><h2 class="rv">Why choose Sajha Architects?</h2></div>
+
+  <ul class="rv">
+
+   <li>Thoughtful architectural design</li><li>Functional space planning</li><li>Personalized solutions</li><li>Modern design approach</li><li>Detailed 3D visualization</li><li>Integrated design and construction services</li><li>Attention to quality and detail</li>
+
+  </ul>
+
+ </div>
+
+</section>
+
+<section class="team" id="team">
+ <div class="wrap">
+  <span class="rule"></span>
+  <h2 class="rv">Meet our team</h2>
+  <p class="team-intro rv">A collaborative team bringing together design, technical knowledge and a shared commitment to thoughtful architecture.</p>
+  <div class="team-grid" id="teamList"></div>
+ </div>
+</section>
+
+
+
+<section class="contact" id="contact">
+
+ <div class="wrap">
+
+  <div>
+
+   <span class="rule"></span>
+
+   <h2 class="rv">Let's build something meaningful.</h2>
+
+   <ul class="info" id="info" style="margin-top:2rem"></ul>
+
+   <div class="map" id="map"></div>
+
+  </div>
+
+  <form id="form" novalidate>
+
+   <div class="f"><label for="name">Full name</label><input id="name" name="name" autocomplete="name" required></div>
+
+   <div class="f"><label for="email">Email address</label><input id="email" name="email" type="email" autocomplete="email" required></div>
+
+   <div class="f"><label for="phone">Phone number</label><input id="phone" name="phone" type="tel" autocomplete="tel"></div>
+
+   <div class="f"><label for="service">Service required</label>
+
+    <select id="service" name="service"><option>Architectural Design</option><option>Interior Design</option><option>Planning and Documentation</option><option>3D Visualization</option><option>Construction</option><option>Renovation and Consultation</option></select></div>
+
+   <div class="f full"><label for="loc">Project location</label><input id="loc" name="location"></div>
+
+   <div class="f full"><label for="desc">Project description</label><textarea id="desc" name="message" required></textarea></div>
+
+   <div class="f full"><button class="btn fill" type="submit">Submit inquiry</button></div>
+
+   <p id="msg" role="status" aria-live="polite"></p>
+
+  </form>
+
+ </div>
+
+</section>
+
+</main>
+
+
+
+<footer>
+
+ <div class="fgrid">
+
+  <div><img data-logo="light" alt="Sajha Architects"><p style="max-width:38ch">Architecture, interior design, planning and construction in Nepal.</p></div>
+
+  <div><h4>Navigate</h4><ul><li><a href="#about">About</a></li><li><a href="#projects">Projects</a></li><li><a href="#process">Process</a></li><li><a href="#contact">Contact</a></li></ul></div>
+
+  <div><h4>Services</h4><ul id="fsvc"></ul></div>
+
+  <div><h4>Contact</h4><ul id="fcon"></ul></div>
+
+ </div>
+
+ <div class="fbot"><span id="copy"></span><strong>DESIGN • PLAN • BUILD</strong></div>
+
+</footer>
+
+
+
+<dialog id="dlg" aria-label="Project details"></dialog>
+
+
+
+<script>
+
+/* ============ EDIT HERE ============ */
+
+const CONFIG = {
+
+  logoDark:  "Sajha Logo.png",        // logo used on ivory background (your original file)
+
+  logoLight: "Sajha Logo W.png",        // logo used on dark hero/footer. Replace with a light version of your artwork if the original is dark.
+
+  address:   "[Kathmandu, Nepal]",
+
+  phone:     "[+977 9861300778]",
+
+  email:     "[info@yourdomain.com]",
+
+  whatsapp:  "9861300778",                      // digits only with country code, e.g. 9779800000000
+
+  instagram: "",                      // full URL
+
+  facebook:  "",                      // full URL
+
+  mapEmbed:  "",                      // Google Maps "Embed a map" src URL
+
+  formEndpoint: ""                    // e.g. https://formspree.io/f/xxxx . If empty, the form opens the visitor's email app.
+
+};
+
+const IMAGES = { hero:"Renders/Rain-Kissed Mountain Mansion Exterior.png", a1:"images/about-1.jpg", a2:"images/about-2.jpg", a3:"images/about-3.jpg" }; // missing files fall back to generated placeholders
+
+const SERVICES = [
+  {name:"Architectural Design",items:["Residential architecture","Commercial architecture","Conceptual design","Building design and development"],image:"https://images.unsplash.com/photo-1600607687939-ce8a6c25118c?auto=format&fit=crop&w=1200&q=85"},
+  {name:"Interior Design",items:["Residential interiors","Commercial interiors","Space planning","Material and lighting selection"],image:"https://images.unsplash.com/photo-1600210492486-724fe5c67fb0?auto=format&fit=crop&w=1200&q=85"},
+  {name:"Planning and Documentation",items:["Architectural planning","2D drawings","3D visualization","Municipal drawings and documentation"],image:"https://images.unsplash.com/photo-1503387762-592deb58ef4e?auto=format&fit=crop&w=1200&q=85"},
+  {name:"3D Visualization",items:["Photorealistic exterior rendering","Interior rendering","Architectural walkthroughs","Concept visualization"],image:"https://images.unsplash.com/photo-1487958449943-2429e8be8625?auto=format&fit=crop&w=1200&q=85"},
+  {name:"Construction",items:["Residential construction","Commercial construction","Project execution","Construction supervision"],image:"/Renders/What we do/Construction house.jpg"},
+  {name:"Renovation and Consultation",items:["Building renovation","Space optimization","Design consultation","Architectural advice"],image:"https://images.unsplash.com/photo-1600607687920-4e2a09cf159d?auto=format&fit=crop&w=1200&q=85"}
+];
+
+
+// Replace the sample names, roles, biographies and image paths with your actual team details.
+const TEAM = [
+  {name:"Manish Chaudhary",role:"Senior Architect",bio:"Leads the design vision and architectural development.",image:"Assets/Me.jpg"},
+  {name:"Team Member 02",role:"Architect",bio:"Develops thoughtful plans, elevations and building details.",image:"Assets/Unknown.jpg"},
+  {name:"Team Member 03",role:"Interior Designer",bio:"Creates functional interiors through material, light and space.",image:"Assets/Unknown.jpg"},
+  {name:"Team Member 04",role:"3D Visualizer",bio:"Communicates design ideas through clear visual storytelling.",image:"Assets/Unknown.jpg"}
+];
+
+const PROJECTS = [ // category: Residential | Commercial | Interior | Exterior | 3D Visualization. images: replace with real files.
+
+ {name:"Residence A",category:"Residential",location:"Lalitpur, Nepal",year:"Year",image:"/Renders/Kailash Lama.png",gallery:["Renders/Kailash Lama.png"],summary:"Where classic architectural grace meets the warmth of home."},
+
+ {name:"Office Interior",category:"Interior",location:"Lalitpur, Nepal",year:"Year",image:"/Renders/Office/Office-2.png",gallery:["/Renders/Office/Office-1.png","/Renders/Office/Office-4.png","/Renders/Office/Office-3.png"],summary:"Good design creates space for better thinking."},
+
+ {name:"Master Bedroom Interior",category:"Interior",location:"Bhaktapur, Nepal",year:"Year",image:"Renders/master bedroom.png",gallery:["/Renders/master bedroom.png"],summary:"Elegance you can feel, comfort you can dream in."},
+
+ {name:"Facade D",category:"Exterior",location:"Pokhara, Nepal",year:"Year",image:"/Renders/27.jpeg",gallery:[],summary:"Replace with a short project description."},
+
+ {name:"Render E",category:"3D Visualization",location:"Nepal",year:"Year",image:"/Renders/Amar Thapa Updated.png",gallery:["/Renders/Amar Thapa Updated.png","/Renders/What we do/Construction house.jpg"],summary:"Replace with a short project description."},
+
+ {name:"Placeholder Residence F",category:"Residential",location:"Nepal",year:"Year",image:"",gallery:[],summary:"Replace with a short project description."},
+
+
+
+];
+
+const STEPS=[["Discover","Understanding client requirements, site conditions, and project objectives."],["Concept","Developing the architectural concept and design direction."],["Design","Preparing plans, elevations, sections, and 3D visualizations."],["Plan","Developing technical drawings and project documentation."],["Build","Executing the project with attention to quality and detail."],["Deliver","Completing and handing over the finished project."]];
+
+/* ============ PLACEHOLDER ART ============ */
+
+const PAL=[["#d9c9b0","#b99160","#2b2b2b"],["#c8d0cc","#8b7355","#1f1f1f"],["#e6dccb","#a67c52","#333"],["#b9c2c9","#d2b48c","#222"],["#ddd3c4","#6e6a5e","#171717"],["#cfc6b8","#b99160","#3a3a3a"]];
+
+function art(seed,w=1200,h=800){
+
+ let s=0;for(const c of String(seed))s=(s*31+c.charCodeAt(0))>>>0;
+
+ const r=()=>(s=(s*1664525+1013904223)>>>0)/4294967296,p=PAL[s%PAL.length],g=h*.72;let b="";
+
+ const blocks=3+Math.floor(r()*2);
+
+ for(let i=0;i<blocks;i++){const bw=w*(.16+r()*.2),bh=h*(.16+r()*.3),x=w*(.1+i*.2)+r()*w*.05,y=g-bh;
+
+  b+=`<rect x="${x}" y="${y}" width="${bw}" height="${bh}" fill="${i%2?p[1]:p[2]}"/>`;
+
+  b+=`<rect x="${x+bw*.12}" y="${y+bh*.2}" width="${bw*.76}" height="${bh*.4}" fill="#f5e3b8" opacity=".85"/>`;
+
+  b+=`<rect x="${x-bw*.05}" y="${y-6}" width="${bw*1.1}" height="6" fill="${p[2]}"/>`;}
+
+ const svg=`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${w} ${h}"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${p[0]}"/><stop offset="1" stop-color="#f4efe6"/></linearGradient></defs><rect width="${w}" height="${h}" fill="url(#g)"/><circle cx="${w*(.65+r()*.25)}" cy="${h*.2}" r="${h*.07}" fill="#fff" opacity=".5"/>${b}<rect y="${g}" width="${w}" height="${h-g}" fill="${p[2]}" opacity=".9"/><text x="${w-24}" y="${h-20}" text-anchor="end" font-family="sans-serif" font-size="${h*.026}" fill="#fff" opacity=".6">PLACEHOLDER</text></svg>`;
+
+ return "data:image/svg+xml;charset=utf-8,"+encodeURIComponent(svg);
+
+}
+
+function setImg(img,key,real){
+
+ img.src=real||art(key);
+
+ if(real)img.onerror=()=>{img.onerror=null;img.src=art(key)};
+
+ img.decoding="async";
+
+}
+
+/* ============ BUILD ============ */
+
+const $=(s,c=document)=>c.querySelector(s),$$=(s,c=document)=>[...c.querySelectorAll(s)];
+
+function logos(){$$("[data-logo]").forEach(i=>{i.src=i.dataset.logo==="light"?CONFIG.logoLight:CONFIG.logoDark});}
+
+logos();
+
+$$("[data-art]").forEach(i=>setImg(i,i.dataset.art,IMAGES[i.dataset.art]));
+
+// services: each service has its own architectural photo
+$("#svcList").innerHTML=SERVICES.map((s,i)=>`<article class="svc"><div class="svc-photo"><img src="${s.image}" alt="${s.name}" loading="lazy" onerror="this.onerror=null;this.src=art(s.name)"></div><div class="svc-body"><span class="n">${String(i+1).padStart(2,"0")}</span><h3>${s.name}</h3><ul>${s.items.map(x=>`<li>${x}</li>`).join("")}</ul></div></article>`).join("");
+
+
+// team members
+$("#teamList").innerHTML=TEAM.map(m=>`<article class="member rv"><figure class="member-photo"><img src="${m.image||art(m.name)}" alt="${m.name}" loading="lazy" onerror="this.onerror=null;this.src=art(m.name)"></figure><div class="member-info"><h3>${m.name}</h3><div class="member-role">${m.role}</div><p class="member-bio">${m.bio}</p></div></article>`).join("");
+
+// projects
+
+const cats=["All Projects","Residential","Commercial","Interior","Exterior","3D Visualization"];
+
+$("#filters").innerHTML=cats.map((c,i)=>`<button type="button" aria-pressed="${i==0}" data-c="${c}">${c}</button>`).join("");
+
+$("#grid").innerHTML=PROJECTS.map((p,i)=>`<button class="card" data-i="${i}" data-cat="${p.category}" aria-label="View ${p.name}"><div class="ph"><img loading="lazy" alt="${p.name}, placeholder image" src="${p.image||art(p.name)}"><span class="view">View project</span></div><div class="meta"><div><h3>${p.name}</h3><div class="sm">${p.location}</div></div><div class="sm" style="text-align:right">${p.category}<br>${p.year}</div></div></button>`).join("");
+
+$("#filters").addEventListener("click",e=>{const b=e.target.closest("button");if(!b)return;
+
+ $$("#filters button").forEach(x=>x.setAttribute("aria-pressed",x===b));
+
+ $$(".card").forEach(c=>c.classList.toggle("hide",b.dataset.c!=="All Projects"&&c.dataset.cat!==b.dataset.c))});
+
+const dlg=$("#dlg");
+
+$("#grid").addEventListener("click",e=>{const c=e.target.closest(".card");if(!c)return;
+
+ const p=PROJECTS[c.dataset.i],gal=(p.gallery&&p.gallery.length?p.gallery:[0,1,2].map(n=>art(p.name+n))).slice(0,3);
+
+ dlg.innerHTML=`<div class="dlg"><button class="x" aria-label="Close" autofocus>\&times;</button><span class="rule"></span><h2 style="font-size:clamp(2rem,4vw,3.2rem)">${p.name}</h2><div class="gal">${gal.map(g=>`<img src="${g}" alt="${p.name} gallery image" loading="lazy">`).join("")}</div><dl><div><dt>Category</dt><dd>${p.category}</dd></div><div><dt>Location</dt><dd>${p.location}</dd></div><div><dt>Year</dt><dd>${p.year}</dd></div></dl><p class="muted">${p.summary}</p></div>`;
+
+ dlg.showModal()});
+
+dlg.addEventListener("click",e=>{if(e.target===dlg||e.target.closest(".x"))dlg.close()});
+
+// steps
+
+$("#steps").innerHTML=STEPS.map((s,i)=>`<li class="step"><b>${i+1}</b><h3>${s[0]}</h3><p>${s[1]}</p></li>`).join("");
+
+// contact
+
+const wa=CONFIG.whatsapp?`https://wa.me/${CONFIG.whatsapp}`:"";
+
+const rows=[["Office",CONFIG.address],["Phone",CONFIG.phone,CONFIG.phone.includes("[")?"":"tel:"+CONFIG.phone.replace(/\s/g,"")],["Email",CONFIG.email,CONFIG.email.includes("[")?"":"mailto:"+CONFIG.email],["WhatsApp",wa?"Message us":"[WhatsApp number]",wa],["Instagram",CONFIG.instagram?"Follow us":"[Instagram link]",CONFIG.instagram],["Facebook",CONFIG.facebook?"Follow us":"[Facebook link]",CONFIG.facebook]];
+
+$("#info").innerHTML=rows.map(r=>`<li><span>${r[0]}</span>${r[2]?`<a href="${r[2]}" ${r[2].startsWith("http")?'target="_blank" rel="noopener"':""}>${r[1]}</a>`:r[1]}</li>`).join("");
+
+$("#map").innerHTML=CONFIG.mapEmbed?`<iframe src="${CONFIG.mapEmbed}" title="Sajha Architects location" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>`:"Google Maps location: add your embed link to CONFIG.mapEmbed";
+
+$("#fsvc").innerHTML=SERVICES.map(s=>`<li><a href="#services">${s.name}</a></li>`).join("");
+
+$("#fcon").innerHTML=[CONFIG.address,CONFIG.phone,CONFIG.email].map(x=>`<li>${x}</li>`).join("")+[["Instagram",CONFIG.instagram],["Facebook",CONFIG.facebook],["WhatsApp",wa]].filter(x=>x[1]).map(x=>`<li><a href="${x[1]}" target="_blank" rel="noopener">${x[0]}</a></li>`).join("");
+
+$("#copy").textContent=`© ${new Date().getFullYear()} Sajha Architects. All rights reserved.`;
+
+// form
+
+$("#form").addEventListener("submit",async e=>{e.preventDefault();
+
+ const f=e.target,m=$("#msg"),d=Object.fromEntries(new FormData(f));
+
+ if(!d.name||!/^\S+@\S+\.\S+$/.test(d.email||"")||!d.message){m.textContent="Please add your name, a valid email and a project description.";return}
+
+ if(CONFIG.formEndpoint){try{const r=await fetch(CONFIG.formEndpoint,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)});if(!r.ok)throw 0;m.textContent="Thank you. We have received your inquiry and will reply soon.";f.reset()}catch{m.textContent="Your inquiry could not be sent. Please email or call us instead."}}
+
+ else{const body=Object.entries(d).map(([k,v])=>k+": "+v).join("\n");location.href=`mailto:${CONFIG.email.includes("[")?"":CONFIG.email}?subject=${encodeURIComponent("Project inquiry from "+d.name)}&body=${encodeURIComponent(body)}`;m.textContent="Your email app should open with the inquiry ready to send."}});
+
+/* ============ BEHAVIOUR ============ */
+
+const hdr=$("#hdr"),burger=$(".burger");
+
+const onScroll=()=>{hdr.classList.toggle("solid",scrollY>60);
+
+ if(!matchMedia("(prefers-reduced-motion:reduce)").matches&&scrollY<innerHeight)$("#heroBg").style.transform=`translateY(${scrollY*.15}px)`};
+
+addEventListener("scroll",onScroll,{passive:true});onScroll();
+
+burger.addEventListener("click",()=>{const o=hdr.classList.toggle("open");burger.setAttribute("aria-expanded",o);document.body.style.overflow=o?"hidden":""});
+
+$$(".links a").forEach(a=>a.addEventListener("click",()=>{hdr.classList.remove("open");burger.setAttribute("aria-expanded",false);document.body.style.overflow=""}));
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("on");io.unobserve(e.target)}}),{threshold:.15});
+
+$$(".rv").forEach(el=>io.observe(el));
+
+const secs=["home","about","services","team","projects","process","contact"].map(id=>document.getElementById(id));
+
+const so=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)$$(".links a").forEach(a=>a.classList.toggle("active",a.getAttribute("href")==="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});
+
+secs.forEach(s=>so.observe(s));
+
+</script>
 
 </body>
 
